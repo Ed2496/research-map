@@ -4,72 +4,145 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 170 36% 91%;
+    --foreground: 220 10% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 220 10% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --popover-foreground: 220 10% 8%;
+    --primary: 191 100% 22%;
+    --primary-foreground: 170 40% 96%;
+    --secondary: 174 34% 86%;
+    --secondary-foreground: 191 60% 20%;
+    --muted: 174 24% 87%;
+    --muted-foreground: 189 14% 34%;
+    --accent: 180 38% 88%;
+    --accent-foreground: 191 100% 22%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --border: 176 26% 80%;
+    --input: 176 26% 80%;
+    --ring: 191 100% 22%;
     --radius: 0.625rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', 'Noto Sans TC', -apple-system, 'PingFang TC', 'PingFang SC',
+      'Microsoft JhengHei', 'Microsoft YaHei', sans-serif;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #bfe6e2;
+    color: #06353e;
+  }
+}
+
+@layer components {
+  /* 襯線展示字體（中英混排） */
+  .font-display {
+    font-family: 'Inter', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* 深青碧強調色 */
+  .text-teal-deep {
+    color: #005d71;
+  }
+  .bg-teal-deep {
+    background-color: #005d71;
+  }
+
+  /* 參考系招牌：淺綠松螢光標記，支援多行 */
+  .hl {
+    background-color: #cdecea;
+    padding: 0.15em 0.3em;
+    border-radius: 0.25em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* 膠囊標籤 */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    border-radius: 999px;
+    border: 1px solid #9ecfca;
+    background: rgba(255, 255, 255, 0.72);
+    color: #0a4a58;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .pill-solid {
+    border-color: #005d71;
+    background: #005d71;
+    color: #eefaf8;
+  }
+
+  /* 白卡（30px 圓角 + 柔和陰影） */
+  .card-soft {
+    background: #ffffff;
+    border-radius: 30px;
+    box-shadow:
+      0 1px 2px rgba(6, 53, 62, 0.05),
+      0 12px 40px -12px rgba(6, 53, 62, 0.12);
+  }
+
+  /* 進場動畫 */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* 跑馬燈邊緣漸淡 */
+  .marquee-mask {
+    mask-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgb(0, 0, 0) 7.5%,
+      rgb(0, 0, 0) 92.5%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgb(0, 0, 0) 7.5%,
+      rgb(0, 0, 0) 92.5%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+  .marquee-track {
+    animation: marquee 36s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* 首頁點陣背景 */
+  .dot-grid {
+    background-image: radial-gradient(rgba(0, 93, 113, 0.16) 1px, transparent 1.5px);
+    background-size: 26px 26px;
   }
 }

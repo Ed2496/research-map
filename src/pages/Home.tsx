@@ -1,20 +1,23 @@
-import { useState } from 'react'
-import '../App.css'
+import Nav from '../components/Nav'
+import Hero from '../sections/Hero'
+import Marquee from '../sections/Marquee'
+import Layers from '../sections/Layers'
+import Threads from '../sections/Threads'
+import Finale from '../sections/Finale'
+import Footer from '../sections/Footer'
 
 export default function Home() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-    </>
+    <div className="min-h-screen">
+      <Nav />
+      <main>
+        <Hero />
+        <Marquee />
+        <Layers />
+        <Threads />
+        <Finale />
+      </main>
+      <Footer />
+    </div>
   )
 }
