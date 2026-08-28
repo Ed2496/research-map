@@ -30,6 +30,20 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+  }
+
+  /* 一屏一概念：每個區塊佔滿一個視窗高度並吸附 */
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
   }
   body {
     background-color: hsl(var(--background));

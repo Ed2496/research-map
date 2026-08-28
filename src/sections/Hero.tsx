@@ -3,7 +3,7 @@ import { heroPills } from '../data/researchMap'
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section id="top" className="snap-section relative overflow-hidden !justify-center">
       {/* 層疊材質：淺綠松徑向光暈 + 點陣 */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -39,7 +39,7 @@ export default function Hero() {
         </svg>
       </Reveal>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pt-40 pb-24 md:pt-48 md:pb-32">
+      <div className="relative mx-auto w-full max-w-[1200px] px-6">
         <Reveal>
           <p className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.28em] text-[#005d71]">
             <span className="inline-block h-px w-10 bg-[#005d71]/60" />
@@ -48,7 +48,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={120}>
-          <h1 className="font-display mt-8 max-w-[16ch] text-[clamp(2.6rem,7vw,5.2rem)] font-black leading-[1.14] text-[#06353e]">
+          <h1 className="font-display mt-6 max-w-[16ch] text-[clamp(2.2rem,5.6vw,4.4rem)] font-black leading-[1.14] text-[#06353e]">
             從<span className="hl">資料</span>到
             <span className="hl">問責</span>
             <br />
@@ -57,7 +57,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={240}>
-          <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-3">
+          <div className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-2.5">
             {heroPills.map((p, i) => (
               <span key={p} className="flex items-center gap-2">
                 {i > 0 && (
@@ -73,7 +73,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={360}>
-          <p className="mt-10 max-w-[46rem] text-base leading-[1.9] text-[#3d5a5e] md:text-lg">
+          <p className="mt-7 max-w-[46rem] text-[15px] leading-[1.85] text-[#3d5a5e] md:text-base">
             這份研究地圖將一週討論過的主題，整合為一個可持續擴充的分析框架，而非零散議題。
             無論是數位部預算、AI 融資、資料資產化，還是企業治理，
             都可以放回同一套「資料—權力—問責」的結構中檢視。
@@ -81,14 +81,14 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={480}>
-          <div className="mt-14 flex flex-wrap gap-x-12 gap-y-6">
+          <div className="mt-9 flex flex-wrap gap-x-12 gap-y-5">
             {[
               ['08', '層級 Layers'],
               ['03', '研究主線 Threads'],
               ['01', '整合框架 Framework'],
             ].map(([num, label]) => (
               <div key={label} className="flex items-baseline gap-3">
-                <span className="font-display text-4xl font-bold text-[#005d71] md:text-5xl">{num}</span>
+                <span className="font-display text-3xl font-bold text-[#005d71] md:text-4xl">{num}</span>
                 <span className="text-[13px] font-medium tracking-wide text-[#3d5a5e]">{label}</span>
               </div>
             ))}
